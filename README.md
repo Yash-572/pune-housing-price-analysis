@@ -1,61 +1,66 @@
 # Pune Housing Price Analysis
 
-Predicting the asking price of residential properties in Pune from listing details such as carpet area, locality and number of bathrooms.
+This is my first Data Science and Machine Learning project. I built it mainly to get hands-on experience with the Data Science workflow and understand how things like data cleaning, EDA, feature engineering, and model training work in practice.
 
-## Data
+## About the Project
 
-930 property listings scraped from **[add website name and the month you scraped it]**. After cleaning, 925 remain.
+I worked with a dataset of residential property listings from Pune, Maharashtra, and explored different factors that affect property prices.
 
-These are asking prices from listings, not final sale prices.
+The main focus was learning how to work with real-world data rather than building a highly accurate prediction system.
 
-## Cleaning
+## What I Did
 
-- Converted price text (`Cr`, `Lac`) and area text (`sqft`) to numbers.
-- Removed duplicate rows and two extreme outliers (a 21,000 sq ft listing and the highest rate per sq ft).
-- Where carpet area was missing but super area was given, estimated carpet area as 72% of super area. This ratio is an assumption.
-- Filled other missing categories with `unknown` and missing balcony counts with the median.
+- Collected and explored housing data.
+- Cleaned missing values and duplicate records.
+- Converted price and area columns into numerical formats.
+- Performed Exploratory Data Analysis (EDA).
+- Created visualizations using Matplotlib and Seaborn.
+- Selected and prepared features for Machine Learning.
+- Trained and evaluated regression models.
 
-## Features
+## Models & Results
 
-Carpet area, bathrooms, balconies, status, furnishing, transaction type, facing, overlooking, ownership and locality.
+I experimented with three regression models using 5-fold cross-validation.
 
-Locality is taken from the listing title. Localities with fewer than 8 listings are grouped as `Other`.
+| Model | R² Score | MAE |
+|---|---:|---:|
+| Linear Regression | 0.73 | ₹45.5 lakh |
+| Random Forest | 0.72 | ₹42.7 lakh |
+| Gradient Boosting | 0.75 | ₹40.9 lakh |
 
-`Rate_per_SqFt` is left out because it is calculated from the price, which is what the model predicts.
+I also tested Linear Regression with an 80:20 train-test split, which gave an R² score of **0.76** and an MAE of approximately **₹44.8 lakh**.
 
-## Results
+## Technologies Used
 
-5-fold cross-validation:
+- Python
+- Pandas & NumPy
+- Matplotlib & Seaborn
+- Scikit-learn
+- Jupyter Notebook
+- Git & GitHub
 
-| Model | R² | Mean absolute error |
-|---|---|---|
-| Linear regression | 0.73 | ₹45.5 lakh |
-| Random forest | 0.72 | ₹42.7 lakh |
-| **Gradient boosting** | **0.75** | **₹40.9 lakh** |
+## Project Structure
 
-Linear regression on a single 80/20 split gives R² 0.76 and a mean absolute error of ₹44.8 lakh.
-
-## Limitations
-
-- The dataset is small.
-- The average error is large compared with the median price of ₹1.3 crore.
-- Locality names taken from titles are not fully standardised.
-
-## Project structure
-
+```text
+pune-housing-price-analysis/
+│
+├── data/
+│   ├── scrapped_data.csv
+│   └── cleaned_data.csv
+│
+├── notebooks/
+│   ├── data_cleaning.ipynb
+│   ├── EDA.ipynb
+│   └── model.ipynb
+│
+├── README.md
+└── .gitignore
 ```
-data/scrapped_data.csv          raw listings
-data/cleaned_data.csv           cleaned listings
-notebooks/data_cleaning.ipynb   cleaning
-notebooks/EDA.ipynb             exploratory analysis
-notebooks/model.ipynb           modelling
-```
 
-## How to run
+## What I Learned
 
-```bash
-pip install pandas seaborn matplotlib scikit-learn jupyter
-jupyter notebook
-```
+This project helped me understand that Machine Learning is not just about training a model. A major part of the work goes into understanding, cleaning, and preparing the data before even starting model training.
 
-Run `data_cleaning.ipynb`, then `EDA.ipynb` and `model.ipynb`. Update the CSV file paths in the notebooks to match your machine.
+Since this was my first project, it gave me a much better understanding of how the different stages of a Data Science project are connected.
+
+**Project Status: Completed**
